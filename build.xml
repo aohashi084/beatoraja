@@ -30,7 +30,6 @@
 		<!-- <delete dir="${dir.release}" /> -->
 		<mkdir dir="${dir.release}" />
 		<mkdir dir="${dir.release}/windows" />
-		<mkdir dir="${dir.release}/linux" />
 	</target>
 
 	<target name="compile" depends="clean">
@@ -86,29 +85,27 @@
 				<filter token="app.version" value="${app.version}"/>
 			</filterset>
 		</copy>
-		<launch4j configFile="launch4j.xml.tmp" />
+		<java jar="${launch4j.dir}/launch4j.jar" fork="true" failonerror="true" dir="${basedir}">
+			<jvmarg value="--add-opens=java.base/java.util=ALL-UNNAMED"/>
+			<jvmarg value="--add-opens=java.base/java.lang.reflect=ALL-UNNAMED"/>
+			<jvmarg value="--add-opens=java.base/java.text=ALL-UNNAMED"/>
+			<arg value="${basedir}/launch4j.xml.tmp"/>
+		</java>
 		<delete file="launch4j.xml.tmp"/>
 	</target>
 
 	<target name="filecopy">
 		<copy todir="${dir.release.windows}">
 			<fileset dir="./">
-				<include name="folder/**" />
-				<include name="manual/**" />
 				<include name="natives/**" />
-				<include name="skin/default/**" />
-				<include name="skin/default/bg.jpg" />
 				<include name="beatoraja.l4j.ini" />
 			</fileset>
-		</copy>
-		<copy todir="${dir.release.linux}">
-			<fileset dir="./">
+			<fileset dir="./workdir">
 				<include name="folder/**" />
 				<include name="manual/**" />
-				<include name="natives/**" />
 				<include name="skin/default/**" />
 				<include name="skin/default/bg.jpg" />
-				<include name="beatoraja-config.command" />
+				<include name="jre/**" />
 			</fileset>
 			<fileset dir="./${build.dest}">
 				<include name="beatoraja.jar" />
@@ -117,8 +114,7 @@
 	</target>
 
 	<target name="make_zip">
-		<zip destfile="${dir.release.windows}/${zipname}_windows.zip" basedir="${dir.release.windows}" />
-		<zip destfile="${dir.release.linux}/${zipname}_linux.zip" basedir="${dir.release.linux}" />
+		<zip destfile="${dir.release}/${zipname}_windows.zip" basedir="${dir.release.windows}" />
 	</target>
 
 	<target name="release">

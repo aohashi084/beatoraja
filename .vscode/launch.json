@@ -1,0 +1,17 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Debug beatoraja",
+            "request": "launch",
+            "mainClass": "bms.player.beatoraja.MainLoader",
+            "cwd": "${workspaceFolder}/workdir",
+            "vmArgs": "-Xms1g -Xmx4g",
+            "env": {
+                "JAVA_HOME": "${workspaceFolder}\\jdk",
+                "PATH": "${workspaceFolder}\\jdk\\bin;${env:PATH}"
+            }
+        }
+    ]
+}

@@ -1,10 +1,10 @@
 /build/*
 /player/*
-/skin/*
-!/skin/default/
+/workdir/skin/*
+!/workdir/skin/default/
 /practice/*
 /screenshot/*
-/table/*
+/workdir/table/*
 /course/*
 /favorite/*
 songdata.db
@@ -19,4 +19,8 @@ b.bat
 *.cim
 .idea/
 .DS_Store
+/jdk/
+/apache-ant/
+/release/
+/workdir/jre/
 launch4j.xml.tmp

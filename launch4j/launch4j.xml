@@ -10,8 +10,8 @@
     <mainClass>bms.player.beatoraja.MainLoader</mainClass>
     <cp>beatoraja.jar;ir/*</cp>
   </classPath>
-  <!-- <jre>
-  	<path>./jdk-13.0.1</path>
+  <jre>
+  	<path>jre</path>
   	<bundledJre64Bit>true</bundledJre64Bit>
     <minVersion>1.8.0</minVersion>
     <runtimeBits>64</runtimeBits>

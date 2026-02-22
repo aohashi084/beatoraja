@@ -1,0 +1,103 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "ant compile",
+            "type": "shell",
+            "command": "ant",
+            "args": [
+                "compile"
+            ],
+            "options": {
+                "env": {
+                    "JAVA_HOME": "${workspaceFolder}\\jdk",
+                    "PATH": "${workspaceFolder}\\jdk\\bin;${workspaceFolder}\\apache-ant\\bin;${env:PATH}"
+                }
+            },
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "ant clean",
+            "type": "shell",
+            "command": "ant",
+            "args": [
+                "clean"
+            ],
+            "options": {
+                "env": {
+                    "JAVA_HOME": "${workspaceFolder}\\jdk",
+                    "PATH": "${workspaceFolder}\\jdk\\bin;${workspaceFolder}\\apache-ant\\bin;${env:PATH}"
+                }
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "ant create_run_jar",
+            "type": "shell",
+            "command": "ant",
+            "args": [
+                "create_run_jar"
+            ],
+            "options": {
+                "env": {
+                    "JAVA_HOME": "${workspaceFolder}\\jdk",
+                    "PATH": "${workspaceFolder}\\jdk\\bin;${workspaceFolder}\\apache-ant\\bin;${env:PATH}"
+                }
+            },
+            "group": "build",
+            "problemMatcher": []
+        },
+        {
+            "label": "ant make_exe_file",
+            "type": "shell",
+            "command": "ant",
+            "args": [
+                "make_exe_file"
+            ],
+            "options": {
+                "env": {
+                    "JAVA_HOME": "${workspaceFolder}\\jdk",
+                    "PATH": "${workspaceFolder}\\jdk\\bin;${workspaceFolder}\\apache-ant\\bin;${env:PATH}",
+                    "ANT_OPTS": "--add-opens java.base/java.util=ALL-UNNAMED"
+                }
+            },
+            "group": "build",
+            "problemMatcher": []
+        },
+        {
+            "label": "ant release",
+            "type": "shell",
+            "command": "ant",
+            "args": [
+                "release"
+            ],
+            "options": {
+                "env": {
+                    "JAVA_HOME": "${workspaceFolder}\\jdk",
+                    "PATH": "${workspaceFolder}\\jdk\\bin;${workspaceFolder}\\apache-ant\\bin;${env:PATH}",
+                    "ANT_OPTS": "--add-opens java.base/java.util=ALL-UNNAMED"
+                }
+            },
+            "group": "build",
+            "problemMatcher": []
+        },
+        {
+            "label": "環境構築 (Setup Env)",
+            "type": "process",
+            "command": "${workspaceFolder}/setup.bat",
+            "group": {
+                "kind": "build",
+                "isDefault": false
+            },
+            "presentation": {
+                "reveal": "always",
+                "panel": "new"
+            },
+            "problemMatcher": []
+        }
+    ]
+}

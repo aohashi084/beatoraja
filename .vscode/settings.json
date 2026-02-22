@@ -1,0 +1,18 @@
+{
+    "java.project.sourcePaths": [
+        "src"
+    ],
+    "java.project.outputPath": "bin",
+    "java.project.referencedLibraries": [
+        "lib/**/*.jar"
+    ],
+    "java.import.gradle.enabled": false,
+    "java.import.maven.enabled": false,
+    "java.configuration.runtimes": [
+        {
+            "name": "JavaSE-25",
+            "path": "c:\\Users\\user\\Documents\\p03\\beatoraja\\jdk",
+            "default": true
+        }
+    ]
+}
