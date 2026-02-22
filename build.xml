@@ -27,7 +27,7 @@
 	<target name="clean">
 		<delete dir="${build.dest}" />
 		<mkdir dir="${build.dest}" />
-		<delete dir="${dir.release}" />
+		<!-- <delete dir="${dir.release}" /> -->
 		<mkdir dir="${dir.release}" />
 		<mkdir dir="${dir.release}/windows" />
 		<mkdir dir="${dir.release}/linux" />
@@ -74,6 +74,9 @@
 			<zipfileset excludes="META-INF/*.SF" src="./lib/commons-compress-1.16.1.jar" />
 			<zipfileset excludes="META-INF/*.SF" src="./lib/java-discord-rpc-2.0.1-all.jar" />
 		</jar>
+		<copy file="build/beatoraja.jar" tofile="release/windows/beatoraja.jar"
+			filtering="true" overwrite="true">
+		</copy>
 	</target>
 
 	<target name="make_exe_file">
