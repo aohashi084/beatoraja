@@ -29,7 +29,6 @@
 		<delete dir="${dir.release}" />
 		<mkdir dir="${dir.release}" />
 		<mkdir dir="${dir.release}/windows" />
-		<mkdir dir="${dir.release}/linux" />
 	</target>
 
 	<target name="compile" depends="clean">
@@ -95,16 +94,7 @@
 				<include name="skin/default/**" />
 				<include name="skin/default/bg.jpg" />
 				<include name="beatoraja.l4j.ini" />
-			</fileset>
-		</copy>
-		<copy todir="${dir.release.linux}">
-			<fileset dir="./">
-				<include name="folder/**" />
-				<include name="manual/**" />
-				<include name="natives/**" />
-				<include name="skin/default/**" />
-				<include name="skin/default/bg.jpg" />
-				<include name="beatoraja-config.command" />
+				<include name="jre/**" />
 			</fileset>
 			<fileset dir="./${build.dest}">
 				<include name="beatoraja.jar" />
@@ -113,8 +103,7 @@
 	</target>
 
 	<target name="make_zip">
-		<zip destfile="${dir.release.windows}/${zipname}_windows.zip" basedir="${dir.release.windows}" />
-		<zip destfile="${dir.release.linux}/${zipname}_linux.zip" basedir="${dir.release.linux}" />
+		<zip destfile="${dir.release}/${zipname}_windows.zip" basedir="${dir.release.windows}" />
 	</target>
 
 	<target name="release">

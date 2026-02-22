@@ -19,3 +19,7 @@ b.bat
 *.cim
 .idea/
 .DS_Store
+/jdk/
+/apache-ant/
+/release/
+/jre/

@@ -11,7 +11,7 @@
     <cp>beatoraja.jar;ir/*</cp>
   </classPath>
   <jre>
-  	<path>./jre-13.0.1</path>
+  	<path>jre</path>
   	<bundledJre64Bit>true</bundledJre64Bit>
     <minVersion>1.8.0</minVersion>
     <runtimeBits>64</runtimeBits>
