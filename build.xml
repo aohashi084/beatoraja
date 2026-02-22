@@ -81,7 +81,12 @@
 				<filter token="app.version" value="${app.version}"/>
 			</filterset>
 		</copy>
-		<launch4j configFile="launch4j.xml.tmp" />
+		<java jar="${launch4j.dir}/launch4j.jar" fork="true" failonerror="true" dir="${basedir}">
+			<jvmarg value="--add-opens=java.base/java.util=ALL-UNNAMED"/>
+			<jvmarg value="--add-opens=java.base/java.lang.reflect=ALL-UNNAMED"/>
+			<jvmarg value="--add-opens=java.base/java.text=ALL-UNNAMED"/>
+			<arg value="${basedir}/launch4j.xml.tmp"/>
+		</java>
 		<delete file="launch4j.xml.tmp"/>
 	</target>
 

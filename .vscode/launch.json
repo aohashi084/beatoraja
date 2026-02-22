@@ -6,6 +6,7 @@
             "name": "Debug beatoraja",
             "request": "launch",
             "mainClass": "bms.player.beatoraja.MainLoader",
+            "cwd": "${workspaceFolder}",
             "vmArgs": "-Xms1g -Xmx4g",
             "env": {
                 "JAVA_HOME": "${workspaceFolder}\\jdk",
