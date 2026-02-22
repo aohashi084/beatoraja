@@ -93,12 +93,14 @@
 	<target name="filecopy">
 		<copy todir="${dir.release.windows}">
 			<fileset dir="./">
+				<include name="natives/**" />
+				<include name="beatoraja.l4j.ini" />
+			</fileset>
+			<fileset dir="./workdir">
 				<include name="folder/**" />
 				<include name="manual/**" />
-				<include name="natives/**" />
 				<include name="skin/default/**" />
 				<include name="skin/default/bg.jpg" />
-				<include name="beatoraja.l4j.ini" />
 				<include name="jre/**" />
 			</fileset>
 			<fileset dir="./${build.dest}">

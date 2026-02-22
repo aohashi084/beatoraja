@@ -84,6 +84,20 @@
             },
             "group": "build",
             "problemMatcher": []
+        },
+        {
+            "label": "環境構築 (Setup Env)",
+            "type": "process",
+            "command": "${workspaceFolder}/setup.bat",
+            "group": {
+                "kind": "build",
+                "isDefault": false
+            },
+            "presentation": {
+                "reveal": "always",
+                "panel": "new"
+            },
+            "problemMatcher": []
         }
     ]
 }

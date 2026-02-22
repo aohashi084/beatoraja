@@ -1,10 +1,10 @@
 /build/*
 /player/*
-/skin/*
-!/skin/default/
+/workdir/skin/*
+!/workdir/skin/default/
 /practice/*
 /screenshot/*
-/table/*
+/workdir/table/*
 /course/*
 /favorite/*
 songdata.db
@@ -22,4 +22,4 @@ b.bat
 /jdk/
 /apache-ant/
 /release/
-/jre/
+/workdir/jre/
